@@ -125,8 +125,8 @@ class notesApp(QWidget):
         self.table.resizeRowsToContents()
     def delete_note(self):
         text = self.line2.text()
-        note_id = int(text)
         if text:
+            note_id = int(text)
             self.conn.execute("DELETE FROM NotesTable WHERE ROWID = ?",(note_id,))
             self.sql.commit()
             self.label.setText("Note Deleted")
